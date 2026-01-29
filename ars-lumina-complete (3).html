@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ars Lumina – We Light Through Art</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-blue: #0a1628;
+            --midnight: #050b14;
+            --ocean-blue: #1a2f4a;
+            --accent-gold: #d4af37;
+            --soft-gold: #f0e6d2;
+            --cyan-accent: #4dd0e1;
+            --text-light: #e8eef5;
+            --text-muted: #8fa3bf;
+            --emotion-joy: #ffd700;
+            --emotion-sadness: #4a90e2;
+            --emotion-anger: #e74c3c;
+            --emotion-fear: #9b59b6;
+            --emotion-surprise: #ff6b9d;
+            --emotion-calm: #26d0ce;
+            --batik-brown: #8b5a3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            background: linear-gradient(135deg, var(--midnight) 0%, var(--deep-blue) 50%, var(--ocean-blue) 100%);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Batik Pattern Background */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 90, 60, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(139, 90, 60, 0.02) 10px, rgba(139, 90, 60, 0.02) 20px);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Batik ornamental patterns */
+        .batik-ornament {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .batik-corner-tl {
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 0% 0%, var(--batik-brown) 0%, transparent 70%);
+            clip-path: polygon(0 0, 100% 0, 0 100%);
+        }
+
+        .batik-corner-br {
+            bottom: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at 100% 100%, var(--accent-gold) 0%, transparent 70%);
+            clip-path: polygon(100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.3;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--accent-gold);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Noise texture overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        header {
+            padding: 30px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 22, 40, 0.8);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+
+        /* Custom Ars Lumina Logo */
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            position: relative;
+        }
+
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.4));
+        }
+
+        .logo-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, var(--soft-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3)); }
+            50% { filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.6)); }
+        }
+
+        /* Music Player */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.95) 0%, rgba(10, 22, 40, 0.95) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 50px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .music-player:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.3);
+        }
+
+        .music-toggle {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8941f 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-blue);
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .music-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .music-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .music-title {
+            font-size: 14px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .music-emotion {
+            font-size: 11px;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 4px;
+            background: rgba(212, 175, 55, 0.3);
+            border-radius: 2px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        nav {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-weight: 400;
+            position: relative;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-gold);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .btn-login {
+            padding: 10px 30px;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.1) 100%);
+            border: 1px solid var(--accent-gold);
+            border-radius: 30px;
+            color: var(--accent-gold);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-family: 'Raleway', sans-serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .btn-login:hover {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, rgba(212, 175, 55, 0.8) 100%);
+            color: var(--deep-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            filter: blur(80px);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            letter-spacing: 4px;
+            color: var(--accent-gold);
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--text-light) 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-description {
+            font-size: 20px;
+            line-height: 1.8;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 50px;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 18px 50px;
+            font-size: 16px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8941f 100%);
+            color: var(--deep-blue);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--cyan-accent);
+            box-shadow: 0 10px 40px rgba(77, 208, 225, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(77, 208, 225, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(77, 208, 225, 0.4);
+        }
+
+        /* Emotions Assessment Section */
+        .emotions-assessment {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .assessment-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .feeling-input-section {
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.6) 0%, rgba(10, 22, 40, 0.8) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 30px;
+            padding: 50px;
+            margin-bottom: 60px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feeling-input-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+        }
+
+        .feeling-input-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            color: var(--accent-gold);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .feeling-textarea {
+            width: 100%;
+            min-height: 150px;
+            background: rgba(26, 47, 74, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 25px;
+            color: var(--text-light);
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .feeling-textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(26, 47, 74, 0.8);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .feeling-textarea::placeholder {
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .analyze-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 18px 60px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8941f 100%);
+            border: none;
+            border-radius: 50px;
+            color: var(--deep-blue);
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .analyze-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .emotions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .emotion-card {
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.6) 0%, rgba(10, 22, 40, 0.8) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(10px);
+        }
+
+        .emotion-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, var(--emotion-color) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .emotion-card:hover::before {
+            opacity: 0.15;
+        }
+
+        .emotion-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--emotion-color);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .emotion-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .emotion-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--emotion-color);
+        }
+
+        .emotion-description {
+            color: var(--text-muted);
+            line-height: 1.6;
+            font-size: 15px;
+            margin-bottom: 15px;
+        }
+
+        .emotion-meaning {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-left: 3px solid var(--emotion-color);
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .emotion-meaning-title {
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--emotion-color);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .emotion-meaning-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-light);
+        }
+
+        /* Emotion-specific colors */
+        .emotion-card[data-emotion="joy"] {
+            --emotion-color: var(--emotion-joy);
+        }
+
+        .emotion-card[data-emotion="sadness"] {
+            --emotion-color: var(--emotion-sadness);
+        }
+
+        .emotion-card[data-emotion="anger"] {
+            --emotion-color: var(--emotion-anger);
+        }
+
+        .emotion-card[data-emotion="fear"] {
+            --emotion-color: var(--emotion-fear);
+        }
+
+        .emotion-card[data-emotion="surprise"] {
+            --emotion-color: var(--emotion-surprise);
+        }
+
+        .emotion-card[data-emotion="calm"] {
+            --emotion-color: var(--emotion-calm);
+        }
+
+        /* About Page */
+        .about-section {
+            padding: 100px 0;
+        }
+
+        .about-content {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .about-hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .about-decorative {
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            margin: 30px auto;
+        }
+
+        .about-text-section {
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.4) 0%, rgba(10, 22, 40, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            padding: 60px;
+            margin-bottom: 60px;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-text-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(139, 90, 60, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .about-text-section p {
+            font-size: 17px;
+            line-height: 2;
+            color: var(--text-light);
+            margin-bottom: 25px;
+            text-align: justify;
+            position: relative;
+        }
+
+        .about-text-section p:first-of-type::first-letter {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 72px;
+            float: left;
+            line-height: 60px;
+            margin: 5px 15px 0 0;
+            color: var(--accent-gold);
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 60px 0;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.6) 0%, rgba(10, 22, 40, 0.8) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .mission-icon {
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        .mission-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .mission-text {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .credits-section {
+            margin-top: 80px;
+            padding: 50px;
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.4) 0%, rgba(10, 22, 40, 0.6) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            text-align: center;
+        }
+
+        .credits-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .credits-text {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .credits-names {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .credit-name {
+            padding: 10px 25px;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Gallery Page */
+        .gallery-header {
+            text-align: center;
+            padding: 80px 0 40px;
+        }
+
+        .gallery-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 56px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .emotion-filter {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: rgba(26, 47, 74, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Raleway', sans-serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8941f 100%);
+            color: var(--deep-blue);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .artwork-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            padding: 40px 0;
+        }
+
+        .artwork-card {
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.6) 0%, rgba(10, 22, 40, 0.8) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .artwork-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border-color: var(--accent-gold);
+        }
+
+        .artwork-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            background: linear-gradient(135deg, var(--ocean-blue) 0%, var(--deep-blue) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .artwork-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .artwork-info {
+            padding: 25px;
+        }
+
+        .artwork-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .artwork-artist {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .artwork-emotion {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--accent-gold);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--accent-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .artwork-actions {
+            display: flex;
+            gap: 15px;
+            padding: 20px 25px;
+            border-top: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 10px;
+            background: transparent;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Raleway', sans-serif;
+            font-size: 14px;
+        }
+
+        .action-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--accent-gold);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.liked {
+            background: rgba(212, 175, 55, 0.2);
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 11, 20, 0.95);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(26, 47, 74, 0.95) 0%, rgba(10, 22, 40, 0.98) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 30px;
+            padding: 50px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 32px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: none;
+            border: none;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .modal-close:hover {
+            color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: var(--accent-gold);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(26, 47, 74, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            color: var(--text-light);
+            font-family: 'Raleway', sans-serif;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+            background: rgba(26, 47, 74, 0.8);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .file-upload {
+            border: 2px dashed rgba(212, 175, 55, 0.3);
+            padding: 40px;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8941f 100%);
+            border: none;
+            border-radius: 50px;
+            color: var(--deep-blue);
+            font-family: 'Raleway', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            margin-top: 30px;
+        }
+
+        .modal-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212, 175, 55, 0.5);
+        }
+
+        .modal-link {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .modal-link a {
+            color: var(--accent-gold);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-link a:hover {
+            color: var(--soft-gold);
+        }
+
+        /* Upload Button */
+        .upload-fab {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--accent-gold) 0%, #b8941f 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--deep-blue);
+            cursor: pointer;
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.5);
+            transition: all 0.4s ease;
+            z-index: 999;
+        }
+
+        .upload-fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 15px 60px rgba(212, 175, 55, 0.7);
+        }
+
+        /* Success Message */
+        .success-message {
+            position: fixed;
+            top: 100px;
+            right: 40px;
+            background: linear-gradient(135deg, rgba(38, 208, 206, 0.95) 0%, rgba(77, 208, 225, 0.95) 100%);
+            color: var(--deep-blue);
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(77, 208, 225, 0.4);
+            display: none;
+            align-items: center;
+            gap: 15px;
+            z-index: 1001;
+            animation: slideInRight 0.4s ease-out;
+            font-weight: 600;
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .success-message.show {
+            display: flex;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+            }
+
+            h1 {
+                font-size: 48px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .emotions-grid,
+            .artwork-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .upload-fab {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+                font-size: 28px;
+            }
+
+            .music-player {
+                left: 20px;
+                bottom: 100px;
+            }
+
+            .about-text-section {
+                padding: 30px;
+            }
+
+            .credits-names {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Batik Ornaments -->
+    <div class="batik-ornament batik-corner-tl"></div>
+    <div class="batik-ornament batik-corner-br"></div>
+
+    <!-- Animated particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Music Player -->
+    <div class="music-player">
+        <button class="music-toggle" id="musicToggle" onclick="toggleMusic()">▶</button>
+        <div class="music-info">
+            <div class="music-title" id="musicTitle">Ambient Meditation</div>
+            <div class="music-emotion" id="musicEmotion">General</div>
+        </div>
+        <div class="volume-control">
+            <span style="color: var(--text-muted); font-size: 18px;">🔊</span>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="70" onchange="changeVolume(this.value)">
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo-container" onclick="showPage('home')">
+                <div class="logo-icon">
+                    <!-- Custom Ars Lumina Logo SVG -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Outer glow circle -->
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="#d4af37" stroke-width="0.5" opacity="0.3"/>
+                        
+                        <!-- Light rays -->
+                        <line x1="50" y1="15" x2="50" y2="25" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="73" y1="27" x2="67" y2="33" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="85" y1="50" x2="75" y2="50" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="73" y1="73" x2="67" y2="67" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="50" y1="85" x2="50" y2="75" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="27" y1="73" x2="33" y2="67" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="15" y1="50" x2="25" y2="50" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        <line x1="27" y1="27" x2="33" y2="33" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                        
+                        <!-- Central artistic 'A' shape -->
+                        <path d="M 35 65 L 50 35 L 65 65 M 42 55 L 58 55" 
+                              stroke="#d4af37" 
+                              stroke-width="3" 
+                              fill="none" 
+                              stroke-linecap="round" 
+                              stroke-linejoin="round"/>
+                        
+                        <!-- Inner decorative circle -->
+                        <circle cx="50" cy="50" r="30" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
+                        
+                        <!-- Batik-inspired dots -->
+                        <circle cx="50" cy="45" r="1.5" fill="#4dd0e1"/>
+                        <circle cx="45" cy="50" r="1.5" fill="#4dd0e1"/>
+                        <circle cx="55" cy="50" r="1.5" fill="#4dd0e1"/>
+                    </svg>
+                </div>
+                <div class="logo-text">Ars Lumina</div>
+            </div>
+            <nav>
+                <a onclick="showPage('home')">Home</a>
+                <a onclick="showPage('gallery')">Gallery</a>
+                <a onclick="showPage('emotions')">Emotions</a>
+                <a onclick="showPage('about')">About</a>
+                <button class="btn-login" onclick="openModal('login')">Sign In</button>
+            </nav>
+        </header>
+
+        <!-- HOME PAGE -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="hero-content">
+                    <div class="tagline">We Light Through Art</div>
+                    <h1>Where Art Becomes<br>Your Emotional Language</h1>
+                    <p class="hero-description">
+                        A sanctuary for creators and seekers alike. Express, connect, and discover art that resonates with your soul. 
+                        Free, inclusive, and accessible to all—because every voice deserves to be heard, and every emotion deserves to be seen.
+                    </p>
+                    <div class="cta-buttons">
+                        <button class="btn-primary" onclick="openModal('signup')">Create Your Space</button>
+                        <button class="btn-secondary" onclick="showPage('gallery')">Explore Gallery</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- EMOTIONS PAGE -->
+        <div id="emotions" class="page">
+            <section class="emotions-assessment">
+                <div class="assessment-container">
+                    <div class="section-header">
+                        <h2 class="section-title">How Are You Feeling?</h2>
+                        <p class="section-subtitle">
+                            Express yourself freely. Your emotions are valid, and understanding them is the first step to emotional wellbeing.
+                        </p>
+                    </div>
+
+                    <div class="feeling-input-section">
+                        <h3>Share Your Feelings</h3>
+                        <textarea 
+                            class="feeling-textarea" 
+                            id="feelingInput"
+                            placeholder="Take a moment to describe how you're feeling right now... What emotions are present? What thoughts are on your mind? There's no right or wrong way to express yourself here."></textarea>
+                        <button class="analyze-btn" onclick="analyzeFeelings()">Reflect & Explore</button>
+                    </div>
+
+                    <div class="section-header" style="margin-top: 80px;">
+                        <h2 class="section-title">Understanding Emotions</h2>
+                        <p class="section-subtitle">
+                            Each emotion carries its own meaning, color, and purpose in our lives
+                        </p>
+                    </div>
+
+                    <div class="emotions-grid">
+                        <div class="emotion-card" data-emotion="joy" onclick="filterEmotion('joy')">
+                            <span class="emotion-icon">✨</span>
+                            <h3 class="emotion-name">Joy</h3>
+                            <p class="emotion-description">
+                                Celebrate the luminous moments. Art that radiates warmth, laughter, and the golden glow of happiness.
+                            </p>
+                            <div class="emotion-meaning">
+                                <div class="emotion-meaning-title">What Joy Means</div>
+                                <div class="emotion-meaning-text">
+                                    Joy is the radiant energy of contentment, celebration, and gratitude. It's the feeling of sunshine in your soul, 
+                                    expressed through golden hues and warm light that uplift and inspire.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="emotion-card" data-emotion="sadness" onclick="filterEmotion('sadness')">
+                            <span class="emotion-icon">🌊</span>
+                            <h3 class="emotion-name">Sadness</h3>
+                            <p class="emotion-description">
+                                Honor the depth of feeling. Blue waves of melancholy that connect us to our shared humanity.
+                            </p>
+                            <div class="emotion-meaning">
+                                <div class="emotion-meaning-title">What Sadness Means</div>
+                                <div class="emotion-meaning-text">
+                                    Sadness is the ocean of reflection, loss, and deep empathy. Represented by shades of blue, 
+                                    it reminds us of our capacity to feel deeply and connect with others through vulnerability.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="emotion-card" data-emotion="anger" onclick="filterEmotion('anger')">
+                            <span class="emotion-icon">🔥</span>
+                            <h3 class="emotion-name">Anger</h3>
+                            <p class="emotion-description">
+                                Channel fierce energy. Crimson expressions of passion, justice, and transformative power.
+                            </p>
+                            <div class="emotion-meaning">
+                                <div class="emotion-meaning-title">What Anger Means</div>
+                                <div class="emotion-meaning-text">
+                                    Anger is the fire of boundaries, change, and passionate conviction. Expressed in reds and flames, 
+                                    it signals when something important needs attention and can fuel transformation.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="emotion-card" data-emotion="fear" onclick="filterEmotion('fear')">
+                            <span class="emotion-icon">🌙</span>
+                            <h3 class="emotion-name">Fear</h3>
+                            <p class="emotion-description">
+                                Navigate the shadows together. Purple depths where vulnerability becomes strength.
+                            </p>
+                            <div class="emotion-meaning">
+                                <div class="emotion-meaning-title">What Fear Means</div>
+                                <div class="emotion-meaning-text">
+                                    Fear is the guardian of our safety, painted in deep purples and shadows. It heightens awareness 
+                                    and, when understood, can guide us toward courage and growth.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="emotion-card" data-emotion="surprise" onclick="filterEmotion('surprise')">
+                            <span class="emotion-icon">⚡</span>
+                            <h3 class="emotion-name">Surprise</h3>
+                            <p class="emotion-description">
+                                Embrace the unexpected. Pink bursts of wonder that electrify the soul and awaken curiosity.
+                            </p>
+                            <div class="emotion-meaning">
+                                <div class="emotion-meaning-title">What Surprise Means</div>
+                                <div class="emotion-meaning-text">
+                                    Surprise is the spark of the unexpected, rendered in electric pinks and bright flashes. 
+                                    It opens us to new possibilities and reminds us that life is full of wonder.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="emotion-card" data-emotion="calm" onclick="filterEmotion('calm')">
+                            <span class="emotion-icon">🕊️</span>
+                            <h3 class="emotion-name">Calm</h3>
+                            <p class="emotion-description">
+                                Find your center. Cyan whispers of peace, serenity, and the gentle flow of tranquility.
+                            </p>
+                            <div class="emotion-meaning">
+                                <div class="emotion-meaning-title">What Calm Means</div>
+                                <div class="emotion-meaning-text">
+                                    Calm is the still water of inner peace, expressed through serene cyan and gentle blues. 
+                                    It's the breath between moments, offering rest, clarity, and emotional balance.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about" class="page">
+            <section class="about-section">
+                <div class="about-content">
+                    <div class="about-hero">
+                        <h2 class="section-title">Our Mission</h2>
+                        <div class="about-decorative"></div>
+                        <p class="section-subtitle">
+                            Lighting the path for artists and art lovers across Indonesia
+                        </p>
+                    </div>
+
+                    <div class="about-text-section">
+                        <p>
+                            Art and culture play a vital role in shaping society, fostering creativity, and supporting individual well-being. 
+                            However, many talented artists in Indonesia—especially those from economically disadvantaged backgrounds—lack access 
+                            to proper support, training, and platforms to develop and showcase their work.
+                        </p>
+                        <p>
+                            Limited art facilities, exhibition spaces, and community-based funding have prevented many young artists from turning 
+                            their talent into sustainable livelihoods, while society loses valuable cultural perspectives.
+                        </p>
+                        <p>
+                            At the same time, mental health issues such as stress, anxiety, and depression are increasing. Art has been proven 
+                            to support emotional well-being and self-expression, yet art-based therapeutic activities remain inaccessible to 
+                            the wider public due to their limited and exclusive availability.
+                        </p>
+                        <p>
+                            Formal and elitist art spaces further marginalize emerging artists and restrict public access to inclusive creative environments.
+                        </p>
+                        <p>
+                            In response to these challenges, <strong style="color: var(--accent-gold);">Ars Lumina</strong> is designed as an 
+                            open and sustainable website platform that empowers young artists to share their work widely while offering the 
+                            public an inclusive space where art serves as a medium for healing, inspiration, and collective cultural enrichment.
+                        </p>
+                    </div>
+
+                    <div class="mission-vision">
+                        <div class="mission-card">
+                            <div class="mission-icon">🎨</div>
+                            <h3 class="mission-title">Empowerment</h3>
+                            <p class="mission-text">
+                                Providing a platform for emerging Indonesian artists to showcase their talent without financial barriers
+                            </p>
+                        </div>
+
+                        <div class="mission-card">
+                            <div class="mission-icon">🌏</div>
+                            <h3 class="mission-title">Accessibility</h3>
+                            <p class="mission-text">
+                                Making art and cultural expression accessible to all layers of Indonesian society
+                            </p>
+                        </div>
+
+                        <div class="mission-card">
+                            <div class="mission-icon">💚</div>
+                            <h3 class="mission-title">Wellbeing</h3>
+                            <p class="mission-text">
+                                Supporting mental health through art-based emotional expression and connection
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="credits-section">
+                        <h3 class="credits-title">Created With Passion</h3>
+                        <p class="credits-text">Based on Indonesia 2026</p>
+                        <div class="credits-names">
+                            <span class="credit-name">Amelia Ekavati Kwok</span>
+                            <span class="credit-name">Chilwin Leonardo</span>
+                            <span class="credit-name">Johnson Kurniawan</span>
+                            <span class="credit-name">Kellyn Jingga</span>
+                            <span class="credit-name">Shereen Natasha Saverio</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- GALLERY PAGE -->
+        <div id="gallery" class="page">
+            <div class="gallery-header">
+                <h2 class="gallery-title">Emotional Gallery</h2>
+                <p class="section-subtitle">Explore artworks that speak to the heart</p>
+                
+                <div class="emotion-filter">
+                    <button class="filter-btn active" onclick="filterGallery('all')">All Emotions</button>
+                    <button class="filter-btn" onclick="filterGallery('joy')">Joy</button>
+                    <button class="filter-btn" onclick="filterGallery('sadness')">Sadness</button>
+                    <button class="filter-btn" onclick="filterGallery('anger')">Anger</button>
+                    <button class="filter-btn" onclick="filterGallery('fear')">Fear</button>
+                    <button class="filter-btn" onclick="filterGallery('surprise')">Surprise</button>
+                    <button class="filter-btn" onclick="filterGallery('calm')">Calm</button>
+                </div>
+            </div>
+
+            <div class="artwork-grid" id="artworkGrid">
+                <!-- Sample artworks -->
+                <div class="artwork-card" data-emotion="joy">
+                    <div class="artwork-image">
+                        <span>Your Artwork Here</span>
+                    </div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Fajar Keemasan</h3>
+                        <p class="artwork-artist">by Sarah Chen</p>
+                        <span class="artwork-emotion">Joy</span>
+                    </div>
+                    <div class="artwork-actions">
+                        <button class="action-btn" onclick="likeArtwork(this)">♡ Like</button>
+                        <button class="action-btn" onclick="showMessage('Message feature coming soon!')">💬 Message</button>
+                    </div>
+                </div>
+
+                <div class="artwork-card" data-emotion="calm">
+                    <div class="artwork-image">
+                        <span>Your Artwork Here</span>
+                    </div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Ketenangan Laut</h3>
+                        <p class="artwork-artist">by Michael Rivera</p>
+                        <span class="artwork-emotion">Calm</span>
+                    </div>
+                    <div class="artwork-actions">
+                        <button class="action-btn" onclick="likeArtwork(this)">♡ Like</button>
+                        <button class="action-btn" onclick="showMessage('Message feature coming soon!')">💬 Message</button>
+                    </div>
+                </div>
+
+                <div class="artwork-card" data-emotion="sadness">
+                    <div class="artwork-image">
+                        <span>Your Artwork Here</span>
+                    </div>
+                    <div class="artwork-info">
+                        <h3 class="artwork-title">Hujan Malam</h3>
+                        <p class="artwork-artist">by Emma Laurent</p>
+                        <span class="artwork-emotion">Sadness</span>
+                    </div>
+                    <div class="artwork-actions">
+                        <button class="action-btn" onclick="likeArtwork(this)">♡ Like</button>
+                        <button class="action-btn" onclick="showMessage('Message feature coming soon!')">💬 Message</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload FAB -->
+    <button class="upload-fab" onclick="openModal('upload')" title="Upload Artwork">+</button>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('login')">×</button>
+            <h2 class="modal-title">Welcome Back</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="modal-submit">Sign In</button>
+            </form>
+            <div class="modal-link">
+                Don't have an account? <a onclick="switchModal('login', 'signup')">Create one</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signup')">×</button>
+            <h2 class="modal-title">Create Your Space</h2>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="your@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="modal-submit">Create Account</button>
+            </form>
+            <div class="modal-link">
+                Already have an account? <a onclick="switchModal('signup', 'login')">Sign in</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('upload')">×</button>
+            <h2 class="modal-title">Share Your Art</h2>
+            <form onsubmit="handleUpload(event)">
+                <div class="form-group">
+                    <label>Artwork Title</label>
+                    <input type="text" placeholder="Name your creation" required>
+                </div>
+                <div class="form-group">
+                    <label>Emotion Category</label>
+                    <select required id="emotionSelect">
+                        <option value="">Select an emotion</option>
+                        <option value="joy">Joy</option>
+                        <option value="sadness">Sadness</option>
+                        <option value="anger">Anger</option>
+                        <option value="fear">Fear</option>
+                        <option value="surprise">Surprise</option>
+                        <option value="calm">Calm</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea placeholder="Tell us about your artwork..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Upload Image</label>
+                    <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                        <div class="upload-icon">📁</div>
+                        <p>Click to upload or drag and drop</p>
+                        <p style="font-size: 12px; margin-top: 10px; color: var(--text-muted);">PNG, JPG up to 10MB</p>
+                        <input type="file" id="fileInput" accept="image/*" required>
+                    </div>
+                </div>
+                <button type="submit" class="modal-submit">Upload Artwork</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Message -->
+    <div class="success-message" id="successMessage">
+        <span style="font-size: 24px;">✓</span>
+        <span id="messageText">Success!</span>
+    </div>
+
+    <script>
+        // Music System
+        const musicLibrary = {
+            general: 'https://www.bensound.com/bensound-music/bensound-slowmotion.mp3',
+            joy: 'https://www.bensound.com/bensound-music/bensound-ukulele.mp3',
+            sadness: 'https://www.bensound.com/bensound-music/bensound-memories.mp3',
+            anger: 'https://www.bensound.com/bensound-music/bensound-epic.mp3',
+            fear: 'https://www.bensound.com/bensound-music/bensound-deepblue.mp3',
+            surprise: 'https://www.bensound.com/bensound-music/bensound-creativeminds.mp3',
+            calm: 'https://www.bensound.com/bensound-music/bensound-relaxing.mp3'
+        };
+
+        const musicTitles = {
+            general: 'Ambient Meditation',
+            joy: 'Joyful Harmony',
+            sadness: 'Melancholic Reflection',
+            anger: 'Powerful Energy',
+            fear: 'Deep Shadows',
+            surprise: 'Creative Spark',
+            calm: 'Peaceful Flow'
+        };
+
+        let currentEmotion = 'general';
+        let isPlaying = false;
+
+        function changeMusic(emotion) {
+            const audio = document.getElementById('bgMusic');
+            const musicTitle = document.getElementById('musicTitle');
+            const musicEmotion = document.getElementById('musicEmotion');
+            
+            currentEmotion = emotion;
+            audio.src = musicLibrary[emotion];
+            musicTitle.textContent = musicTitles[emotion];
+            musicEmotion.textContent = emotion.charAt(0).toUpperCase() + emotion.slice(1);
+            
+            if (isPlaying) {
+                audio.play();
+            }
+        }
+
+        function toggleMusic() {
+            const audio = document.getElementById('bgMusic');
+            const toggle = document.getElementById('musicToggle');
+            
+            if (isPlaying) {
+                audio.pause();
+                toggle.innerHTML = '▶';
+                isPlaying = false;
+            } else {
+                if (!audio.src || audio.src === '') {
+                    audio.src = musicLibrary[currentEmotion];
+                }
+                audio.play();
+                toggle.innerHTML = '⏸';
+                isPlaying = true;
+            }
+        }
+
+        function changeVolume(value) {
+            const audio = document.getElementById('bgMusic');
+            audio.volume = value / 100;
+        }
+
+        // Generate animated particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Page navigation
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageName).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Change music based on page
+            if (pageName === 'home') {
+                changeMusic('general');
+            }
+        }
+
+        // Modal functions
+        function openModal(modalType) {
+            const modalId = modalType + 'Modal';
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalType) {
+            const modalId = modalType + 'Modal';
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function switchModal(fromModal, toModal) {
+            closeModal(fromModal);
+            setTimeout(() => openModal(toModal), 300);
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Form handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            showMessage('Login successful! Welcome back! 🎨');
+            closeModal('login');
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            showMessage('Account created! Welcome to Ars Lumina! ✨');
+            closeModal('signup');
+        }
+
+        function handleUpload(e) {
+            e.preventDefault();
+            const emotion = document.getElementById('emotionSelect').value;
+            showMessage('Artwork uploaded successfully! 🎨');
+            closeModal('upload');
+            
+            // Change music to match uploaded emotion
+            if (emotion) {
+                changeMusic(emotion);
+            }
+        }
+
+        // Gallery filter
+        function filterGallery(emotion) {
+            const cards = document.querySelectorAll('.artwork-card');
+            const buttons = document.querySelectorAll('.filter-btn');
+            
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            cards.forEach(card => {
+                if (emotion === 'all' || card.dataset.emotion === emotion) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // Change music based on filter
+            if (emotion !== 'all') {
+                changeMusic(emotion);
+            } else {
+                changeMusic('general');
+            }
+        }
+
+        // Filter emotion from emotions page
+        function filterEmotion(emotion) {
+            showPage('gallery');
+            setTimeout(() => {
+                const buttons = document.querySelectorAll('.filter-btn');
+                buttons.forEach(btn => {
+                    if (btn.textContent.toLowerCase() === emotion) {
+                        btn.click();
+                    }
+                });
+            }, 300);
+        }
+
+        // Analyze feelings
+        function analyzeFeelings() {
+            const input = document.getElementById('feelingInput').value;
+            if (input.trim() === '') {
+                showMessage('Please share your feelings first 💭');
+                return;
+            }
+            
+            showMessage('Thank you for sharing. Your emotions are valid and heard. 💚');
+            
+            // Scroll to emotions grid
+            setTimeout(() => {
+                document.querySelector('.emotions-grid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 1000);
+        }
+
+        // Like artwork
+        function likeArtwork(button) {
+            button.classList.toggle('liked');
+            if (button.classList.contains('liked')) {
+                button.innerHTML = '♥ Liked';
+            } else {
+                button.innerHTML = '♡ Like';
+            }
+        }
+
+        // Show success message
+        function showMessage(text) {
+            const message = document.getElementById('successMessage');
+            const messageText = document.getElementById('messageText');
+            messageText.textContent = text;
+            message.classList.add('show');
+            setTimeout(() => {
+                message.classList.remove('show');
+            }, 3000);
+        }
+
+        // File upload preview
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                const fileName = e.target.files[0].name;
+                showMessage(`File selected: ${fileName}`);
+            }
+        });
+
+        // Initialize music player
+        changeMusic('general');
+        document.getElementById('bgMusic').volume = 0.7;
+    </script>
+</body>
+</html>
